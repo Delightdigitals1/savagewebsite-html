@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photo Gallery | Savage Aesthetics — Lafayette, GA</title>
+  <meta name="description" content="View the Savage Aesthetics photo gallery — real results, spa environment, and skincare products. Med spa in Lafayette, Georgia.">
+  <link rel="icon" href="https://www.genspark.ai/api/files/s/CKdh7LuX" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .gallery-filters {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 2rem 0;
+    }
+
+    .filter-btn {
+      padding: 0.5rem 1.4rem;
+      border: 1.5px solid rgba(201,168,76,0.3);
+      background: transparent;
+      color: var(--medium-gray);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 100px;
+      transition: var(--transition);
+      font-family: var(--font-sans);
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--black);
+    }
+
+    .gallery-full {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .gallery-full .gallery-item {
+      height: 280px;
+    }
+
+    .gallery-full .gallery-item.large {
+      grid-column: span 2;
+      height: 380px;
+    }
+
+    @media (max-width: 768px) {
+      .gallery-full { grid-template-columns: repeat(2, 1fr); }
+      .gallery-full .gallery-item.large { grid-column: span 1; height: 220px; }
+      .gallery-full .gallery-item { height: 200px; }
+    }
+
+    @media (max-width: 480px) {
+      .gallery-full { grid-template-columns: 1fr; }
+      .gallery-full .gallery-item, .gallery-full .gallery-item.large { height: 220px; }
+    }
+
+    .gallery-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+      color: white;
+      padding: 1.2rem 1rem 0.75rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      transform: translateY(100%);
+      transition: transform 0.3s;
+    }
+
+    .gallery-item:hover .gallery-caption { transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<div class="page-loader" id="pageLoader">
+  <img src="https://www.genspark.ai/api/files/s/CKdh7LuX" alt="Savage Aesthetics" class="loader-logo">
+</div>
+
+<div class="top-bar">
+  <div class="container">
+    <div class="top-bar-left">
+      <a href="tel:+17066384990"><i class="fas fa-phone"></i> Call: (706) 638-4990</a>
+      <a href="sms:+14235094547"><i class="fas fa-comment-dots"></i> Text: (423) 509-4547</a>
+    </div>
+    <div class="top-bar-right">
+      <a href="contact.html" class="top-bar-book">Book Now</a>
+    </div>
+  </div>
+</div>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><img src="https://www.genspark.ai/api/files/s/CKdh7LuX" alt="Savage Aesthetics"></a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li class="dropdown">
+        <a href="index.html#services" class="nav-link">Services <i class="fas fa-chevron-down dropdown-icon"></i></a>
+        <div class="dropdown-menu">
+          <a href="services/botox-dysport.html">Botox / Dysport</a>
+          <a href="services/microneedling.html">Microneedling</a>
+          <a href="services/chemical-peels.html">Chemical Peels</a>
+          <a href="services/dermal-fillers.html">Dermal Fillers</a>
+          <a href="services/wellness-injections.html">Wellness Injections</a>
+          <a href="services/weight-loss.html">Medical Weight Loss</a>
+          <a href="services/telehealth.html">Telehealth Services</a>
+        </div>
+      </li>
+      <li><a href="gallery.html" class="nav-link active">Gallery</a></li>
+      <li><a href="products.html" class="nav-link">Skincare</a></li>
+      <li><a href="contact.html" class="nav-link">Contact</a></li>
+      <li><a href="contact.html" class="btn btn-gold nav-cta">Book Appointment</a></li>
+    </ul>
+    <button class="hamburger" aria-label="Toggle Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav-inner">
+      <a href="index.html">Home</a>
+      <a class="mobile-nav-section">— Services —</a>
+      <a href="services/botox-dysport.html">Botox / Dysport</a>
+      <a href="services/microneedling.html">Microneedling</a>
+      <a href="services/chemical-peels.html">Chemical Peels</a>
+      <a href="services/dermal-fillers.html">Dermal Fillers</a>
+      <a href="services/wellness-injections.html">Wellness Injections</a>
+      <a href="services/weight-loss.html">Medical Weight Loss</a>
+      <a href="services/telehealth.html">Telehealth</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="products.html">Skincare</a>
+      <a href="contact.html">Contact & Book</a>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section style="background:var(--charcoal); padding:60px 0 40px; position:relative; overflow:hidden;">
+  <div style="position:absolute; inset:0; background:linear-gradient(135deg, rgba(26,94,69,0.25) 0%, transparent 60%);"></div>
+  <div class="container" style="position:relative; z-index:1;">
+    <div class="breadcrumb"><a href="index.html">Home</a><i class="fas fa-chevron-right"></i><span>Gallery</span></div>
+    <div class="section-label">Visual Showcase</div>
+    <h1 style="font-family:var(--font-serif); font-size:clamp(2rem,4vw,3rem); color:white; margin-bottom:0.75rem;">Our <span style="background:linear-gradient(135deg,var(--gold-dark),var(--gold-light)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">Gallery</span></h1>
+    <p style="color:rgba(255,255,255,0.7); max-width:550px; font-size:1rem; line-height:1.8;">A curated look at our work, our environment, and the transformations we create every day at Savage Aesthetics.</p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section-pad bg-cream">
+  <div class="container">
+    
+    <div class="gallery-filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="treatments">Treatments</button>
+      <button class="filter-btn" data-filter="results">Results</button>
+      <button class="filter-btn" data-filter="products">Products</button>
+      <button class="filter-btn" data-filter="clinic">Clinic</button>
+    </div>
+    
+    <div class="gallery-full" id="galleryGrid">
+      
+      <div class="gallery-item large fade-in" data-category="products">
+        <img src="https://www.genspark.ai/api/files/s/kPTOvrzd" alt="Savage Aesthetics Skincare Product Collection" loading="lazy">
+        <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+        <div class="gallery-caption">Savage Aesthetics Skincare Line</div>
+      </div>
+      
+      <div class="gallery-item fade-in fade-in-delay-1" data-category="clinic">
+        <img src="https://www.genspark.ai/api/files/s/9MX0unEn" alt="Savage Aesthetics Clinic Environment" loading="lazy">
+        <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+        <div class="gallery-caption">Our Clinic</div>
+      </div>
+      
+      <div class="gallery-item fade-in fade-in-delay-2" data-category="treatments">
+        <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=600&q=80" alt="Microneedling Treatment" loading="lazy">
+        <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+        <div class="gallery-caption">Collagen Pin Microneedling</div>
+      </div>
+      
+      <div class="gallery-item fade-in fade-in-delay-1" data-category="results">
+        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=80" alt="Facial Treatment Results" loading="lazy">
+        <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+        <div class="gallery-caption">Skincare Treatment</div>
+      </div>
+      
+      <div class="gallery-item large fade-in fade-in-delay-2" data-category="results">
+        <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=800&q=80" alt="Beautiful Skin Results" loading="lazy">
+        <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+        <div class="gallery-caption">Beautiful Results</div>
+      </div>
+      
+      <div class="gallery-item fade-in" data-category="treatments">
+        <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=600&q=80" alt="Spa Treatment" loading="lazy">
+        <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+        <div class="gallery-caption">Luxury Treatment Experience</div>
+      </div>
+      
+      <div class="gallery-item fade-in fade-in-delay-1" data-category="clinic">
+        <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=600&q=80" alt="Clinic Interior" loading="lazy">
+        <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+        <div class="gallery-caption">Our Spa Environment</div>
+      </div>
+      
+      <div class="gallery-item fade-in fade-in-delay-2" data-category="treatments">
+        <img src="https://images.unsplash.com/photo-1552693673-1bf958298935?w=600&q=80" alt="Injectable Treatment" loading="lazy">
+        <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+        <div class="gallery-caption">Injectable Treatment</div>
+      </div>
+      
+      <div class="gallery-item fade-in fade-in-delay-3" data-category="results">
+        <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=600&q=80" alt="Wellness Results" loading="lazy">
+        <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+        <div class="gallery-caption">Wellness & Weight Loss</div>
+      </div>
+      
+      <div class="gallery-item large fade-in" data-category="products">
+        <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=800&q=80" alt="Medical Grade Skincare" loading="lazy">
+        <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+        <div class="gallery-caption">Medical-Grade Skincare</div>
+      </div>
+      
+      <div class="gallery-item fade-in fade-in-delay-1" data-category="treatments">
+        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&q=80" alt="IV Wellness Treatment" loading="lazy">
+        <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+        <div class="gallery-caption">Wellness Injections</div>
+      </div>
+      
+      <div class="gallery-item fade-in fade-in-delay-2" data-category="clinic">
+        <img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=600&q=80" alt="Telehealth & Technology" loading="lazy">
+        <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+        <div class="gallery-caption">Telehealth Technology</div>
+      </div>
+      
+    </div>
+    
+    <!-- CTA -->
+    <div class="text-center fade-in" style="margin-top:4rem; padding:3rem; background:var(--white); border-radius:16px; border:1px solid rgba(201,168,76,0.12);">
+      <div class="section-label">Share Your Story</div>
+      <h2 class="section-title" style="margin-bottom:0.75rem;">Love Your Results?</h2>
+      <p class="section-subtitle" style="margin:0 auto 2rem;">We'd love to feature your transformation! Tag us on Instagram or send us your before & after photos.</p>
+      <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="btn btn-gold"><i class="fab fa-instagram"></i> Tag @SavageAesthetics</a>
+        <a href="contact.html" class="btn btn-outline-gold"><i class="fas fa-calendar-check"></i> Book Your Transformation</a>
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-banner section-pad-sm">
+  <div class="container">
+    <div class="cta-content">
+      <div class="cta-text">
+        <h2>Ready to Create Your Own Results?</h2>
+        <p>Book a consultation and start your transformation at Savage Aesthetics.</p>
+      </div>
+      <div class="cta-actions">
+        <a href="contact.html" class="btn btn-gold"><i class="fas fa-calendar-check"></i> Book Consultation</a>
+        <a href="tel:+17066384990" class="btn btn-outline-gold"><i class="fas fa-phone"></i> Call Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-main"><div class="container"><div class="footer-grid">
+    <div class="footer-brand"><img src="https://www.genspark.ai/api/files/s/CKdh7LuX" alt="Savage Aesthetics" class="footer-logo"><p class="footer-tagline">Lafayette, Georgia's premier medical spa.</p><div class="footer-social"><a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a><a href="#" class="social-icon"><i class="fab fa-instagram"></i></a><a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a></div></div>
+    <div><div class="footer-heading">Services</div><div class="footer-links"><a href="services/botox-dysport.html">Botox/Dysport</a><a href="services/microneedling.html">Microneedling</a><a href="services/chemical-peels.html">Chemical Peels</a><a href="services/dermal-fillers.html">Dermal Fillers</a><a href="services/wellness-injections.html">Wellness Injections</a><a href="services/weight-loss.html">Weight Loss</a><a href="services/telehealth.html">Telehealth</a></div></div>
+    <div><div class="footer-heading">Quick Links</div><div class="footer-links"><a href="index.html">Home</a><a href="gallery.html">Gallery</a><a href="products.html">Skincare</a><a href="contact.html">Book Now</a></div></div>
+    <div><div class="footer-heading">Contact</div><div class="footer-contact-item"><i class="fas fa-location-dot"></i><span>611 North Main Street<br>Lafayette, GA 30728</span></div><div class="footer-contact-item"><i class="fas fa-phone"></i><a href="tel:+17066384990">(706) 638-4990</a></div></div>
+  </div></div></div>
+  <div class="footer-bottom"><div class="container"><span>© 2025 Savage Aesthetics. All rights reserved.</span><div class="footer-bottom-links"><a href="privacy.html">Privacy Policy</a><a href="privacy.html#hipaa">HIPAA Notice</a></div></div></div>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close"><i class="fas fa-times"></i></button>
+  <img class="lightbox-img" src="" alt="Gallery Image">
+</div>
+
+<div class="float-contact">
+  <a href="contact.html" class="float-btn float-btn-primary"><i class="fas fa-calendar-check"></i> Book Now</a>
+  <a href="sms:+14235094547" class="float-btn float-btn-text"><i class="fas fa-comment-dots"></i> Text Us</a>
+  <a href="tel:+17066384990" class="float-btn float-btn-call"><i class="fas fa-phone"></i> Call</a>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+  // Gallery filter
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const galleryItems = document.querySelectorAll('.gallery-item');
+  
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      
+      galleryItems.forEach(item => {
+        if (filter === 'all' || item.dataset.category === filter) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>

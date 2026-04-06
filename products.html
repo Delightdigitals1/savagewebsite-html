@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skincare Products | Savage Aesthetics — Lafayette, GA</title>
+  <meta name="description" content="Shop the Savage Aesthetics medical-grade skincare line. Regenerating Serum, Hydrating Moisturizer, Night Power Cream, and more. Available in Lafayette, GA.">
+  <link rel="icon" href="https://www.genspark.ai/api/files/s/CKdh7LuX" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .product-card-full {
+      background: var(--white);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.07);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+    .product-card-full:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.1), 0 4px 16px rgba(201,168,76,0.12);
+      border-color: rgba(201,168,76,0.25);
+    }
+    .product-img-full {
+      height: 260px;
+      background: linear-gradient(135deg, #1A1A1A, #2A2A2A);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-img-full img {
+      height: 200px;
+      width: auto;
+      object-fit: contain;
+      position: relative;
+      z-index: 1;
+      transition: transform 0.4s ease;
+    }
+    .product-card-full:hover .product-img-full img { transform: scale(1.05); }
+    .product-badge {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: var(--gold);
+      color: var(--black);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      border-radius: 100px;
+    }
+    .product-info-full {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .product-category {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 0.4rem;
+    }
+    .product-name-full {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: var(--charcoal);
+      margin-bottom: 0.5rem;
+    }
+    .product-desc-full {
+      font-size: 0.84rem;
+      color: var(--medium-gray);
+      line-height: 1.7;
+      margin-bottom: 1rem;
+      flex: 1;
+    }
+    .product-ingredients {
+      font-size: 0.75rem;
+      color: var(--emerald);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .product-price-full {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--charcoal);
+    }
+    .product-btn {
+      padding: 0.55rem 1.2rem;
+      font-size: 0.75rem;
+    }
+
+    .products-full-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 1024px) {
+      .products-full-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 580px) {
+      .products-full-grid { grid-template-columns: 1fr; }
+    }
+
+    .product-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.8);
+      z-index: 9000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s;
+    }
+    .product-modal.open { opacity: 1; visibility: visible; }
+    .product-modal-inner {
+      background: var(--white);
+      border-radius: 16px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .product-modal-img {
+      background: linear-gradient(135deg, #1A1A1A, #2A2A2A);
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 16px 16px 0 0;
+    }
+    .product-modal-img img { height: 170px; width: auto; object-fit: contain; }
+    .product-modal-body { padding: 2rem; }
+    .product-modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: rgba(0,0,0,0.5);
+      border: none;
+      color: white;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+    .product-modal-inner { position: relative; }
+  </style>
+</head>
+<body>
+
+<div class="page-loader" id="pageLoader">
+  <img src="https://www.genspark.ai/api/files/s/CKdh7LuX" alt="Savage Aesthetics" class="loader-logo">
+</div>
+
+<div class="top-bar">
+  <div class="container">
+    <div class="top-bar-left">
+      <a href="tel:+17066384990"><i class="fas fa-phone"></i> Call: (706) 638-4990</a>
+      <a href="sms:+14235094547"><i class="fas fa-comment-dots"></i> Text: (423) 509-4547</a>
+    </div>
+    <div class="top-bar-right">
+      <a href="contact.html" class="top-bar-book">Book Now</a>
+    </div>
+  </div>
+</div>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><img src="https://www.genspark.ai/api/files/s/CKdh7LuX" alt="Savage Aesthetics"></a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li class="dropdown">
+        <a href="index.html#services" class="nav-link">Services <i class="fas fa-chevron-down dropdown-icon"></i></a>
+        <div class="dropdown-menu">
+          <a href="services/botox-dysport.html">Botox / Dysport</a>
+          <a href="services/microneedling.html">Microneedling</a>
+          <a href="services/chemical-peels.html">Chemical Peels</a>
+          <a href="services/dermal-fillers.html">Dermal Fillers</a>
+          <a href="services/wellness-injections.html">Wellness Injections</a>
+          <a href="services/weight-loss.html">Medical Weight Loss</a>
+          <a href="services/telehealth.html">Telehealth Services</a>
+        </div>
+      </li>
+      <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+      <li><a href="products.html" class="nav-link active">Skincare</a></li>
+      <li><a href="contact.html" class="nav-link">Contact</a></li>
+      <li><a href="contact.html" class="btn btn-gold nav-cta">Book Appointment</a></li>
+    </ul>
+    <button class="hamburger" aria-label="Toggle Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav-inner">
+      <a href="index.html">Home</a>
+      <a class="mobile-nav-section">— Services —</a>
+      <a href="services/botox-dysport.html">Botox / Dysport</a>
+      <a href="services/microneedling.html">Microneedling</a>
+      <a href="services/chemical-peels.html">Chemical Peels</a>
+      <a href="services/dermal-fillers.html">Dermal Fillers</a>
+      <a href="services/wellness-injections.html">Wellness Injections</a>
+      <a href="services/weight-loss.html">Medical Weight Loss</a>
+      <a href="services/telehealth.html">Telehealth</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="products.html">Skincare</a>
+      <a href="contact.html">Contact & Book</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section style="background:var(--charcoal); padding:60px 0 40px; position:relative; overflow:hidden;">
+  <div style="position:absolute; inset:0; background:linear-gradient(135deg, rgba(26,94,69,0.2) 0%, transparent 60%);"></div>
+  <div class="container" style="position:relative; z-index:1; display:grid; grid-template-columns:1fr auto; gap:3rem; align-items:center;">
+    <div>
+      <div class="breadcrumb"><a href="index.html">Home</a><i class="fas fa-chevron-right"></i><span>Skincare</span></div>
+      <div class="section-label">Medical-Grade Skincare</div>
+      <h1 style="font-family:var(--font-serif); font-size:clamp(2rem,4vw,3rem); color:white; margin-bottom:0.75rem;">The Savage <span style="background:linear-gradient(135deg,var(--gold-dark),var(--gold-light)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">Skincare Line</span></h1>
+      <p style="color:rgba(255,255,255,0.7); max-width:550px; font-size:1rem; line-height:1.8; margin-bottom:1.5rem;">Professional-grade formulations designed to extend and enhance your aesthetic results between treatments.</p>
+      <a href="contact.html" class="btn btn-gold"><i class="fas fa-shopping-bag"></i> Order In-Clinic</a>
+    </div>
+    <div style="display:none;"><!-- logo placeholder --></div>
+  </div>
+</section>
+
+<!-- HERO PRODUCT VISUAL -->
+<div style="background:linear-gradient(135deg,#0A0A0A,#1C1C1C); padding:3rem 0; text-align:center;">
+  <div class="container">
+    <img src="https://www.genspark.ai/api/files/s/kPTOvrzd" alt="Savage Aesthetics Complete Skincare Collection" style="max-height:350px; width:auto; max-width:100%; object-fit:contain; filter:drop-shadow(0 20px 50px rgba(0,0,0,0.6));">
+  </div>
+</div>
+
+<!-- PRODUCTS GRID -->
+<section class="section-pad bg-cream">
+  <div class="container">
+    <div class="text-center fade-in">
+      <div class="section-label">Our Collection</div>
+      <h2 class="section-title">Shop the Line</h2>
+      <div class="divider-gold"></div>
+      <p class="section-subtitle">Each product is formulated with clinical-grade ingredients to work synergistically with your treatments for transformative, lasting results.</p>
+    </div>
+    
+    <div class="products-full-grid" style="margin-top:3rem;">
+      
+      <!-- Product 1 -->
+      <div class="product-card-full fade-in fade-in-delay-1">
+        <div class="product-img-full">
+          <div class="product-badge">Best Seller</div>
+          <img src="https://www.genspark.ai/api/files/s/kPTOvrzd" alt="Regenerating Serum">
+        </div>
+        <div class="product-info-full">
+          <div class="product-category">Serum</div>
+          <h3 class="product-name-full">Regenerating Serum</h3>
+          <p class="product-desc-full">A potent, antioxidant-rich serum that accelerates skin renewal, boosts collagen synthesis, and delivers a visible brightening effect. Ideal for post-treatment recovery and daily anti-aging support.</p>
+          <div class="product-ingredients"><i class="fas fa-leaf"></i> Key: Retinol, Peptides, Vitamin C, Hyaluronic Acid</div>
+          <div class="product-footer">
+            <div class="product-price-full">$85</div>
+            <a href="contact.html" class="btn btn-gold product-btn"><i class="fas fa-shopping-bag"></i> Order</a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Product 2 -->
+      <div class="product-card-full fade-in fade-in-delay-2">
+        <div class="product-img-full">
+          <img src="https://www.genspark.ai/api/files/s/kPTOvrzd" alt="Hydrating Moisturizer Cleanser">
+        </div>
+        <div class="product-info-full">
+          <div class="product-category">Cleanser / Moisturizer</div>
+          <h3 class="product-name-full">Hydrating Moisturizer Cleanser</h3>
+          <p class="product-desc-full">A gentle yet effective dual-action formula that cleanses impurities while delivering deep hydration. Maintains the skin barrier without stripping natural moisture — perfect for sensitive and post-treatment skin.</p>
+          <div class="product-ingredients"><i class="fas fa-leaf"></i> Key: Ceramides, Aloe Vera, Glycerin, Squalane</div>
+          <div class="product-footer">
+            <div class="product-price-full">$65</div>
+            <a href="contact.html" class="btn btn-gold product-btn"><i class="fas fa-shopping-bag"></i> Order</a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Product 3 -->
+      <div class="product-card-full fade-in fade-in-delay-3">
+        <div class="product-img-full">
+          <div class="product-badge">New</div>
+          <img src="https://www.genspark.ai/api/files/s/kPTOvrzd" alt="Bioexfoliating Cleanser">
+        </div>
+        <div class="product-info-full">
+          <div class="product-category">Exfoliating Cleanser</div>
+          <h3 class="product-name-full">Bioexfoliating Cleanser</h3>
+          <p class="product-desc-full">A medicated exfoliating cleanser that uses alpha and beta hydroxy acids to dissolve dead skin cells, unclog pores, and refine texture. Prepares skin optimally before treatments and maintains results after.</p>
+          <div class="product-ingredients"><i class="fas fa-leaf"></i> Key: Salicylic Acid, Lactic Acid, Niacinamide</div>
+          <div class="product-footer">
+            <div class="product-price-full">$55</div>
+            <a href="contact.html" class="btn btn-gold product-btn"><i class="fas fa-shopping-bag"></i> Order</a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Product 4 -->
+      <div class="product-card-full fade-in fade-in-delay-1">
+        <div class="product-img-full">
+          <div class="product-badge">Top Pick</div>
+          <img src="https://www.genspark.ai/api/files/s/kPTOvrzd" alt="Night Power Cream">
+        </div>
+        <div class="product-info-full">
+          <div class="product-category">Night Treatment</div>
+          <h3 class="product-name-full">Night Power Cream</h3>
+          <p class="product-desc-full">An intensive overnight repair treatment loaded with growth factors, peptides, and restorative antioxidants. Works in sync with your skin's natural overnight repair cycle to deliver firmer, smoother, more radiant skin by morning.</p>
+          <div class="product-ingredients"><i class="fas fa-leaf"></i> Key: Growth Factors, Retinol, Collagen Peptides, CoQ10</div>
+          <div class="product-footer">
+            <div class="product-price-full">$95</div>
+            <a href="contact.html" class="btn btn-gold product-btn"><i class="fas fa-shopping-bag"></i> Order</a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Product 5 -->
+      <div class="product-card-full fade-in fade-in-delay-2">
+        <div class="product-img-full">
+          <img src="https://www.genspark.ai/api/files/s/kPTOvrzd" alt="Eye Concentrate">
+        </div>
+        <div class="product-info-full">
+          <div class="product-category">Eye Treatment</div>
+          <h3 class="product-name-full">Eye Concentrate</h3>
+          <p class="product-desc-full">A clinical-strength eye treatment targeting dark circles, puffiness, fine lines, and crow's feet. The ultra-lightweight formula is gentle enough for the delicate eye area while delivering visible, lasting improvements.</p>
+          <div class="product-ingredients"><i class="fas fa-leaf"></i> Key: Caffeine, Peptides, Vitamin K, Arnica</div>
+          <div class="product-footer">
+            <div class="product-price-full">$72</div>
+            <a href="contact.html" class="btn btn-gold product-btn"><i class="fas fa-shopping-bag"></i> Order</a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Product 6 - Bundle -->
+      <div class="product-card-full fade-in fade-in-delay-3" style="background:linear-gradient(135deg,#0A0A0A,#1C1C1C); border-color:rgba(201,168,76,0.3);">
+        <div class="product-img-full" style="background:none; border-bottom:1px solid rgba(201,168,76,0.15);">
+          <img src="https://www.genspark.ai/api/files/s/kPTOvrzd" alt="Savage Skincare Complete Bundle" style="max-height:170px;">
+        </div>
+        <div class="product-info-full">
+          <div class="product-category" style="color:var(--gold);">Complete Set</div>
+          <h3 class="product-name-full" style="color:var(--white);">The Savage Complete Bundle</h3>
+          <p class="product-desc-full" style="color:rgba(255,255,255,0.65);">The complete Savage Aesthetics skincare regimen. Includes all 5 products — Regenerating Serum, Hydrating Cleanser, Bioexfoliating Cleanser, Night Power Cream, and Eye Concentrate. <strong style="color:var(--gold-light);">Save $47 when you buy the full collection.</strong></p>
+          <div class="product-ingredients" style="color:var(--gold-light);"><i class="fas fa-gift"></i> Includes all 5 products + Savage gift packaging</div>
+          <div class="product-footer">
+            <div>
+              <div style="font-size:0.8rem; color:rgba(255,255,255,0.4); text-decoration:line-through; margin-bottom:0.1rem;">$372</div>
+              <div class="product-price-full" style="color:var(--gold-light);">$325</div>
+            </div>
+            <a href="contact.html" class="btn btn-gold product-btn"><i class="fas fa-shopping-bag"></i> Order Bundle</a>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+    
+    <!-- Ordering Info -->
+    <div class="fade-in" style="margin-top:4rem; background:var(--white); border-radius:16px; padding:2.5rem; border:1px solid rgba(201,168,76,0.12);">
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:2rem; text-align:center;">
+        <div>
+          <div style="color:var(--emerald); font-size:2rem; margin-bottom:0.75rem;"><i class="fas fa-store"></i></div>
+          <h3 style="font-family:var(--font-serif); font-size:1rem; margin-bottom:0.5rem; color:var(--charcoal);">In-Clinic Purchase</h3>
+          <p style="font-size:0.84rem; color:var(--medium-gray);">Purchase your products during your next visit at our Lafayette, GA location.</p>
+        </div>
+        <div>
+          <div style="color:var(--emerald); font-size:2rem; margin-bottom:0.75rem;"><i class="fas fa-comment-dots"></i></div>
+          <h3 style="font-family:var(--font-serif); font-size:1rem; margin-bottom:0.5rem; color:var(--charcoal);">Order via Text</h3>
+          <p style="font-size:0.84rem; color:var(--medium-gray);">Text us at <a href="sms:+14235094547" style="color:var(--emerald); font-weight:600;">(423) 509-4547</a> to order and arrange pickup or local delivery.</p>
+        </div>
+        <div>
+          <div style="color:var(--emerald); font-size:2rem; margin-bottom:0.75rem;"><i class="fas fa-user-nurse"></i></div>
+          <h3 style="font-family:var(--font-serif); font-size:1rem; margin-bottom:0.5rem; color:var(--charcoal);">Provider Recommended</h3>
+          <p style="font-size:0.84rem; color:var(--medium-gray);">Our team will recommend the best products based on your skin concerns and treatment plan.</p>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+<!-- WHY MEDICAL-GRADE -->
+<section class="section-pad section-dark">
+  <div class="container">
+    <div class="text-center fade-in">
+      <div class="section-label">The Difference</div>
+      <h2 class="section-title light">Why Medical-Grade Skincare?</h2>
+      <div class="divider-gold"></div>
+    </div>
+    <div class="features-grid">
+      <div class="feature-item fade-in">
+        <div class="feature-icon"><i class="fas fa-flask"></i></div>
+        <h3 class="feature-title">Higher Active Concentrations</h3>
+        <p class="feature-desc">Medical-grade products contain clinically proven active ingredients at concentrations that produce real, measurable results — far exceeding over-the-counter formulations.</p>
+      </div>
+      <div class="feature-item fade-in fade-in-delay-1">
+        <div class="feature-icon"><i class="fas fa-shield-halved"></i></div>
+        <h3 class="feature-title">Clinically Tested</h3>
+        <p class="feature-desc">Each product is backed by clinical research and third-party testing to ensure safety, stability, and efficacy for both pre- and post-treatment use.</p>
+      </div>
+      <div class="feature-item fade-in fade-in-delay-2">
+        <div class="feature-icon"><i class="fas fa-spa"></i></div>
+        <h3 class="feature-title">Complements Treatments</h3>
+        <p class="feature-desc">Using the right medical-grade products extends and enhances your aesthetic results, protecting your investment and keeping your skin at its best.</p>
+      </div>
+      <div class="feature-item fade-in fade-in-delay-3">
+        <div class="feature-icon"><i class="fas fa-user-nurse"></i></div>
+        <h3 class="feature-title">Provider Curated</h3>
+        <p class="feature-desc">Our skincare line is personally selected by our medical team based on clinical effectiveness and compatibility with our treatment protocols.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner section-pad-sm">
+  <div class="container">
+    <div class="cta-content">
+      <div class="cta-text">
+        <h2>Get Your Personalized Skincare Regimen</h2>
+        <p>Our team will recommend the best products for your skin during your consultation.</p>
+      </div>
+      <div class="cta-actions">
+        <a href="contact.html" class="btn btn-gold"><i class="fas fa-calendar-check"></i> Book Consultation</a>
+        <a href="sms:+14235094547" class="btn btn-outline-gold"><i class="fas fa-comment-dots"></i> Text to Order</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-main"><div class="container"><div class="footer-grid">
+    <div class="footer-brand"><img src="https://www.genspark.ai/api/files/s/CKdh7LuX" alt="Savage Aesthetics" class="footer-logo"><p class="footer-tagline">Lafayette, Georgia's premier medical spa.</p><div class="footer-social"><a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a><a href="#" class="social-icon"><i class="fab fa-instagram"></i></a></div></div>
+    <div><div class="footer-heading">Services</div><div class="footer-links"><a href="services/botox-dysport.html">Botox/Dysport</a><a href="services/microneedling.html">Microneedling</a><a href="services/chemical-peels.html">Chemical Peels</a><a href="services/dermal-fillers.html">Dermal Fillers</a><a href="services/wellness-injections.html">Wellness Injections</a><a href="services/weight-loss.html">Weight Loss</a><a href="services/telehealth.html">Telehealth</a></div></div>
+    <div><div class="footer-heading">Quick Links</div><div class="footer-links"><a href="index.html">Home</a><a href="gallery.html">Gallery</a><a href="products.html">Skincare</a><a href="contact.html">Book Now</a></div></div>
+    <div><div class="footer-heading">Contact</div><div class="footer-contact-item"><i class="fas fa-location-dot"></i><span>611 North Main Street<br>Lafayette, GA 30728</span></div><div class="footer-contact-item"><i class="fas fa-phone"></i><a href="tel:+17066384990">(706) 638-4990</a></div></div>
+  </div></div></div>
+  <div class="footer-bottom"><div class="container"><span>© 2025 Savage Aesthetics. All rights reserved.</span><div class="footer-bottom-links"><a href="privacy.html">Privacy Policy</a><a href="privacy.html#hipaa">HIPAA Notice</a></div></div></div>
+</footer>
+
+<div class="float-contact">
+  <a href="contact.html" class="float-btn float-btn-primary"><i class="fas fa-calendar-check"></i> Book Now</a>
+  <a href="sms:+14235094547" class="float-btn float-btn-text"><i class="fas fa-comment-dots"></i> Text Us</a>
+  <a href="tel:+17066384990" class="float-btn float-btn-call"><i class="fas fa-phone"></i> Call</a>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
